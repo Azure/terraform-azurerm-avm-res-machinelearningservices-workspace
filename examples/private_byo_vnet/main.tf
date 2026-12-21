@@ -24,7 +24,7 @@ provider "azurerm" {
 # This ensures we have unique CAF compliant names for our resources.
 module "naming" {
   source  = "Azure/avm-utl-naming/azure"
-  version = "0.2.0"
+  version = "0.3.0"
 
   legacy_mode = true
 }
@@ -291,7 +291,7 @@ module "avm_res_containerregistry_registry" {
 
 module "avm_res_keyvault_vault" {
   source  = "Azure/avm-res-keyvault-vault/azurerm"
-  version = "0.13.1"
+  version = "0.13.2"
 
   location         = var.location
   name             = module.naming.key_vault.name_unique
@@ -316,7 +316,7 @@ module "avm_res_keyvault_vault" {
 
 module "avm_res_storage_storageaccount" {
   source  = "Azure/avm-res-storage-storageaccount/azurerm"
-  version = "0.11.0"
+  version = "0.11.2"
 
   location  = var.location
   name      = replace(module.naming.storage_account.name_unique, "-", "")
@@ -378,7 +378,7 @@ module "avm_res_storage_storageaccount" {
 
 module "avm_res_log_analytics_workspace" {
   source  = "Azure/avm-res-operationalinsights-workspace/azurerm"
-  version = "0.7.0"
+  version = "0.8.0"
 
   location         = var.location
   name             = module.naming.log_analytics_workspace.name_unique
